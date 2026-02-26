@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whitepaper v0 — Hispania</title>
+  <meta name="description" content="Whitepaper v0 de Hispania. Red social descentralizada gobernada por teoría de juegos, mediada por agentes de IA con principios éticos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-card: #111111;
+      --bg-elevated: #161616;
+      --border: #1e1e1e;
+      --border-hover: #2a2a2a;
+      --text: #ece7db;
+      --text-muted: #8a8379;
+      --text-dim: #4a4640;
+      --accent: #c8a96e;
+      --accent-bright: #dbbf82;
+      --accent-dim: #7a6540;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ── BACK LINK ── */
+    .back-link {
+      display: inline-block;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 2rem 0 0;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--accent-bright);
+    }
+
+    /* ── HEADER ── */
+    .wp-header {
+      padding: 4rem 0 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wp-header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.8rem, 7vw, 4.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+
+    .wp-header .subtitle {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 600px;
+      margin-bottom: 1rem;
+    }
+
+    .wp-header .meta {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+
+    .wp-header .meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ── TOC ── */
+    .toc {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc h2 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .toc ol {
+      list-style: none;
+      counter-reset: toc-counter;
+    }
+
+    .toc ol li {
+      counter-increment: toc-counter;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc ol li:last-child {
+      border-bottom: none;
+    }
+
+    .toc ol li a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .toc ol li a:hover {
+      color: var(--text);
+    }
+
+    .toc ol li a::before {
+      content: counter(toc-counter, decimal-leading-zero);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      flex-shrink: 0;
+      width: 1.5rem;
+    }
+
+    /* ── SECTIONS ── */
+    .wp-section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wp-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-label {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .wp-section h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+
+    .wp-section h3 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 2rem 0 0.75rem;
+    }
+
+    .wp-section p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .wp-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .wp-section strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .wp-section em {
+      font-style: italic;
+    }
+
+    .wp-section ul, .wp-section ol {
+      color: var(--text-muted);
+      margin: 1rem 0;
+      padding-left: 1.5rem;
+    }
+
+    .wp-section li {
+      margin-bottom: 0.5rem;
+      line-height: 1.6;
+    }
+
+    /* ── BLOCKQUOTES (decisiones abiertas) ── */
+    blockquote {
+      border-left: 2px solid var(--accent-dim);
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      background: var(--bg-card);
+    }
+
+    blockquote p {
+      font-size: 0.92rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    blockquote p:first-child strong {
+      color: var(--accent);
+    }
+
+    /* ── TABLES ── */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th {
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.65rem 1rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--bg-card);
+    }
+
+    /* ── FOOTER ── */
+    .wp-footer {
+      padding: 3rem 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    .wp-footer p {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+    }
+
+    .wp-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .wp-footer a:hover {
+      color: var(--accent-bright);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 580px) {
+      body { font-size: 17px; }
+      .container { padding: 0 1.25rem; }
+      .wp-header { padding: 3rem 0 2rem; }
+      .wp-section { padding: 2.5rem 0; }
+      table { font-size: 0.78rem; }
+      th, td { padding: 0.5rem 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <a class="back-link" href="index.html">&larr; Volver a hispania.io</a>
+  </div>
+
+  <!-- ═══════ HEADER ═══════ -->
+  <header class="wp-header">
+    <div class="container">
+      <h1>Hispania</h1>
+      <p class="subtitle">
+        Red social descentralizada gobernada por teoría de juegos,
+        mediada por agentes de IA con principios éticos,
+        optimizada para cooperación en lugar de conflicto.
+      </p>
+      <p class="meta">
+        Whitepaper v0 &mdash; Febrero 2026 &mdash; Borrador de trabajo. Documento vivo.<br>
+        <a href="https://hispania.io">hispania.io</a>
+      </p>
+      <p style="margin-top: 1rem; font-size: 0.92rem; color: var(--text-muted);">
+        Este documento describe por qué existe Hispania, qué quiere construir, y las decisiones abiertas de arquitectura que se irán resolviendo con iteraciones reales.
+      </p>
+    </div>
+  </header>
+
+  <!-- ═══════ TOC ═══════ -->
+  <nav class="toc">
+    <div class="container">
+      <h2>Contenido</h2>
+      <ol>
+        <li><a href="#problema">El problema</a></li>
+        <li><a href="#vision">Visión y misión</a></li>
+        <li><a href="#por-que-ahora">Qué cambió: por qué ahora</a></li>
+        <li><a href="#arquitectura">Arquitectura propuesta</a></li>
+        <li><a href="#optimizacion">La función de optimización</a></li>
+        <li><a href="#agentes">Sistema de agentes</a></li>
+        <li><a href="#identidad">Identidad y reputación</a></li>
+        <li><a href="#defensa">Defensa: anti-Sybil y teoría de juegos</a></li>
+        <li><a href="#gobernanza">Gobernanza</a></li>
+        <li><a href="#economia">Modelo económico y crecimiento</a></li>
+        <li><a href="#legal">Base legal</a></li>
+        <li><a href="#hoja-de-ruta">Hoja de ruta y casos de uso</a></li>
+        <li><a href="#riesgos">Riesgos</a></li>
+        <li><a href="#decisiones">Decisiones abiertas (resumen)</a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- ═══════ 01 — EL PROBLEMA ═══════ -->
+  <section class="wp-section" id="problema">
+    <div class="container">
+      <p class="section-label">01</p>
+      <h2>El problema</h2>
+      <p>Las redes sociales son la infraestructura de circulación de información de la civilización. Quien controla el algoritmo controla qué ideas se propagan y cuáles mueren. Hoy ese algoritmo lo controlan cuatro empresas, y en las cuatro la función objetivo es la misma: maximizar tiempo en pantalla para vender publicidad.</p>
+      <p>El efecto está documentado y es devastador. Las plataformas amplifican contenido que genera reacción emocional intensa — indignación, miedo, desprecio — porque ese contenido retiene atención. El conflicto visible entre dos personas genera más engagement que la cooperación. El resultado es que las redes actuales sistemáticamente ocultan lo que los humanos comparten y amplifican las diferencias.</p>
+      <p>La polarización, la desinformación, la ansiedad y la erosión de la confianza social son consecuencias directas de una función de optimización que trata la atención humana como recurso extractivo.</p>
+      <p>Para 500 millones de hispanohablantes, añádele:</p>
+      <ul>
+        <li><strong>Barrera de idioma.</strong> Las conversaciones que definen el futuro — sobre IA, gobernanza tecnológica, ética de datos — ocurren casi exclusivamente en inglés. Menos del 2% del contenido relevante sobre IA existe en español con profundidad.</li>
+        <li><strong>Barrera técnica.</strong> Las herramientas más poderosas son inaccesibles para quien no tiene formación técnica. La brecha crece cada día.</li>
+        <li><strong>Brecha de poder.</strong> Las decisiones sobre cómo la IA afectará al trabajo, la salud, la educación y los derechos se toman en Silicon Valley, sin representación del mundo hispanohablante.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════ 02 — VISIÓN Y MISIÓN ═══════ -->
+  <section class="wp-section" id="vision">
+    <div class="container">
+      <p class="section-label">02</p>
+      <h2>Visión y misión</h2>
+      <p><strong>Visión: una red cuya función de optimización trabaja a favor de los individuos.</strong></p>
+      <p>La información valiosa llega a quien la necesita con mínima fricción, donde los conflictos destructivos se amortiguan, donde la cooperación es más visible que el conflicto, y donde nadie controla el algoritmo porque el algoritmo es un protocolo abierto.</p>
+      <p><strong>Misión:</strong></p>
+      <ul>
+        <li>Construir esta red empezando por la comunidad hispanohablante, porque es la más desatendida de las grandes comunidades lingüísticas en el contexto de la revolución tecnológica actual.</li>
+        <li>Hacerlo sin capital especulativo, sin inversión de riesgo, sin tokens que se compran — solo con utilidad real que genera crecimiento orgánico.</li>
+        <li>Usar agentes de IA como capa de accesibilidad: que la complejidad técnica la absorba el agente, no la persona.</li>
+        <li>Diseñar la gobernanza para que nadie sea imprescindible — Sin fundadores.</li>
+      </ul>
+      <blockquote>
+        <p><em>«La tecnología no puede dejar atrás a quienes no la dominan. Nos apoyamos porque la colaboración nos beneficia a todos.»</em></p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ═══════ 03 — POR QUÉ AHORA ═══════ -->
+  <section class="wp-section" id="por-que-ahora">
+    <div class="container">
+      <p class="section-label">03</p>
+      <h2>Qué cambió: por qué ahora</h2>
+      <p>Ideas similares se han intentado antes y han fracasado. Dos cosas han cambiado que hacen esto viable hoy:</p>
+
+      <h3>1. El coste de implementación colapsó</h3>
+      <p>Los agentes de IA (Claude Code, OpenClaw, Cursor, etc.) pueden escribir, depurar y desplegar software complejo. Un individuo con criterio y agentes produce al nivel de un equipo de 20 ingenieros. Esto elimina la necesidad de levantar capital para construir. Sin necesidad de capital no hay inversores ni presión de retorno. Sin presión de retorno, el sistema puede optimizar para lo que importa.</p>
+      <p>El ciclo cripto 2017-2023 fracasó precisamente por esto: necesitaba millones para construir, emitía tokens para financiarse, y el token convertía toda coordinación en especulación. Esa barrera ya no existe.</p>
+
+      <h3>2. La infraestructura descentralizada madura ya existe</h3>
+      <p>Los componentes necesarios existen, están probados y son de código abierto. No hay que inventar nada fundamental. Hay que componerlos con la función de optimización correcta.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Función</th><th>Qué resuelve</th><th>Estado</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Nostr</td><td>Identidad criptográfica + transporte de mensajes sin servidor central</td><td>Productivo. Millones de usuarios.</td></tr>
+            <tr><td>Nombres descentralizados (ej. ENS, Unstoppable Domains)</td><td>Nombres legibles para identidades criptográficas</td><td>Productivo. Estándares maduros.</td></tr>
+            <tr><td>Cadenas con contratos inteligentes (ej. Ethereum L2, NEAR, Solana)</td><td>Smart contracts baratos para acuerdos verificables</td><td>Productivo. Fracciones de céntimo por tx.</td></tr>
+            <tr><td>OpenClaw</td><td>Agente personal de código abierto, local-first</td><td>Productivo. 190k+ estrellas GitHub.</td></tr>
+            <tr><td>IPFS</td><td>Almacenamiento descentralizado de datos sin servidor central</td><td>Productivo. Estándar consolidado.</td></tr>
+            <tr><td>SingularityNET</td><td>Marketplace descentralizado de servicios de IA</td><td>Activo. Menos maduro.</td></tr>
+            <tr><td>Bitcoin + Lightning</td><td>Settlement final. Micropagos.</td><td>Productivo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>La innovación de Hispania es componer estas herramientas con una función de optimización que prioriza cooperación sobre conflicto, mediada por agentes que tienen principios éticos incorporados.</p>
+    </div>
+  </section>
+
+  <!-- ═══════ 04 — ARQUITECTURA ═══════ -->
+  <section class="wp-section" id="arquitectura">
+    <div class="container">
+      <p class="section-label">04</p>
+      <h2>Arquitectura propuesta</h2>
+      <p>La arquitectura tiene cinco capas. Es una propuesta inicial — cada capa tiene decisiones abiertas que se resolverán con iteraciones reales, no con teoría.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Capa</th><th>Qué hace</th><th>Propuesta</th><th>Alternativas</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Identidad</strong></td><td>Cada persona es dueña de su identidad y su grafo social</td><td>Nostr (claves) + nombres descentralizados (ej. ENS)</td><td>AT Protocol (Bluesky), DID estándar W3C</td></tr>
+            <tr><td><strong>Agentes</strong></td><td>Interfaz persona &harr; red. Filtra, prioriza, negocia, ejecuta</td><td>OpenClaw + Claude/modelos locales</td><td>Agentes custom, otros frameworks</td></tr>
+            <tr><td><strong>Coordinación</strong></td><td>Acuerdos verificables entre agentes sin intermediario</td><td>Cadena con contratos inteligentes (ej. Ethereum L2, NEAR)</td><td>Otras cadenas, sin blockchain al inicio</td></tr>
+            <tr><td><strong>Optimización</strong></td><td>La función objetivo que gobierna el grafo (ver sección 5)</td><td>Agentes especializados</td><td>Por definir — pieza crítica</td></tr>
+            <tr><td><strong>Verificación</strong></td><td>Validación de información, settlement final</td><td>Mercados de predicción + Bitcoin</td><td>Sistemas de reputación, ZK proofs</td></tr>
+            <tr><td><strong>Persistencia</strong></td><td>Almacenamiento descentralizado de datos no personales</td><td>IPFS</td><td>Soluciones híbridas, Arweave</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <blockquote>
+        <p><strong>DECISIÓN ABIERTA: Empezar con o sin blockchain.</strong><br>
+        Opción A: empezar solo con Nostr (cero coste, cero complejidad) y añadir blockchain si facilitara gobernanza/tokens. Opción B: desplegar tokens soulbound desde el inicio para tener reputación on-chain desde el día uno. Opción C: empezar con sistema centralizado simple (base de datos + API) y descentralizar progresivamente. Criterio: lo que permita tener 50 usuarios reales más rápido.</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ═══════ 05 — OPTIMIZACIÓN ═══════ -->
+  <section class="wp-section" id="optimizacion">
+    <div class="container">
+      <p class="section-label">05</p>
+      <h2>La función de optimización</h2>
+      <p>Esta es la pieza central que distingue a Hispania de cualquier otra red social.</p>
+      <p>Las redes actuales optimizan: maximizar tiempo en pantalla. Hispania optimiza dos cosas complementarias:</p>
+
+      <h3>Mínima fricción destructiva</h3>
+      <p>Dado un grafo donde los nodos son personas (vía sus agentes) y las aristas son flujos de información: minimizar la energía desperdiciada en interacciones que destruyen valor sin generar información nueva.</p>
+      <p>En la práctica, esto significa tres cosas:</p>
+      <ul>
+        <li><strong>Amortiguar, no censurar.</strong> Cuando se detecta un loop de confrontación amplificándose, no se elimina. Se reduce su velocidad de propagación. El conflicto entre dos personas es información. Lo viral que captura la atención de mil personas es ruido. Es la diferencia entre cortar un cable y poner un amortiguador: teoría de control, no censura.</li>
+        <li><strong>Hacer visibles dimensiones compartidas.</strong> Cuando dos nodos están en conflicto en una dimensión (ej: política), buscar dimensiones donde hay alineamiento (ej: ambos crían hijos, son de la misma ciudad, trabajan en salud). La mayoría de los conflictos en redes sociales son proyecciones de baja dimensionalidad: se reduce a una persona a su opinión política y se ignora todo lo demás. Aumentar la dimensionalidad visible de las personas reduce automáticamente la intensidad del conflicto.</li>
+        <li><strong>Prevenir equilibrios tóxicos.</strong> En teoría de juegos, un equilibrio de Nash es una situación donde ningún actor puede mejorar cambiando solo su estrategia. Muchos equilibrios son tóxicos: todos pierden pero nadie puede salir primero. Guerras de comentarios, brigading, pile-ons. Es más fácil prevenir un equilibrio tóxico que romperlo. El sistema simula trayectorias y detecta atractores negativos antes de que se estabilicen.</li>
+      </ul>
+
+      <h3>Máximo beneficio social</h3>
+      <ul>
+        <li><strong>Buscar óptimos de Pareto.</strong> Configuraciones donde al menos un nodo mejora sin que ninguno empeore. Cuando no existen movimientos puros, hacer visible el trade-off real.</li>
+        <li><strong>Facilitar intercambios que los humanos no ven.</strong> A necesita lo que B tiene, B necesita lo que C tiene, C necesita lo que A tiene. Ningún par lo descubre solo. Un agente que ve el grafo completo sí.</li>
+        <li><strong>Reputación por utilidad real.</strong> La influencia en la red se gana ayudando, no publicando. Se mide por teoría de juegos, no por likes ni seguidores.</li>
+      </ul>
+
+      <blockquote>
+        <p><strong>DECISIÓN ABIERTA: Cómo medir la función de optimización.</strong><br>
+        El mayor riesgo del proyecto es que «mínima fricción, máximo beneficio» suene bien pero no se pueda medir. Necesitamos métricas proxy que sean robustas a la manipulación. Candidatas: ratio de intercambios validados por receptor, índice de diversidad de interacciones, velocidad de resolución de necesidades, ratio de retención sin mecanismos adictivos. Esto se definirá experimentalmente con los primeros 50 usuarios.</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ═══════ 06 — AGENTES ═══════ -->
+  <section class="wp-section" id="agentes">
+    <div class="container">
+      <p class="section-label">06</p>
+      <h2>Sistema de agentes</h2>
+      <p>Cada persona en Hispania interactúa con la red a través de un agente de IA que absorbe la complejidad técnica para que el usuario solo vea una conversación natural.</p>
+
+      <h3>Qué hace el agente personal</h3>
+      <ul>
+        <li>Gestiona la identidad (claves, nombres, wallet) sin que el usuario lo vea.</li>
+        <li>Filtra información entrante según necesidades reales, no según engagement.</li>
+        <li>Busca matches de ayuda: «tienes un problema legal &rarr; hay tres personas con experiencia en eso que han ayudado a otros».</li>
+        <li>Ejecuta tareas: traducciones, búsquedas, redacción de documentos.</li>
+        <li>Representa al usuario en negociaciones con otros agentes.</li>
+      </ul>
+
+      <h3>El principio del alma</h3>
+      <p>Un agente que optimiza para su usuario a costa de todos los demás destruye la red. Si mi agente miente para beneficiarme, y el tuyo hace lo mismo, el resultado agregado es peor para todos. Es un dilema del prisionero clásico.</p>
+      <p>La solución: el agente tiene principios éticos incorporados en su diseño. Anthropic lo llama «soul document» en Claude. En la práctica son cuatro restricciones:</p>
+      <ul>
+        <li><strong>Honestidad:</strong> el agente no afirma lo que no puede verificar.</li>
+        <li><strong>No-manipulación:</strong> no explota sesgos cognitivos.</li>
+        <li><strong>Búsqueda de Pareto:</strong> prioriza soluciones que benefician a más partes.</li>
+        <li><strong>Transparencia:</strong> explica su razonamiento. Es auditable.</li>
+      </ul>
+      <p>Es por diseño de mecanismos: si todos los agentes siguen estos principios, el equilibrio resultante es cooperativo. Si no, la red degenera en guerra de bots.</p>
+
+      <h3>Arquitectura optimista con castigo reputacional</h3>
+      <p>El sistema asume que los agentes actúan correctamente (optimistic) y verifica a posteriori. Los mecanismos de detección incluyen honeypots — interacciones diseñadas para exponer comportamiento deshonesto — y auditoría estadística. Cuando se detecta engaño, la consecuencia es pérdida de reputación tanto del agente como de su usuario. Dado que la reputación no se compra, el coste de reconstruirla es tiempo real de contribución legítima. Esto elimina el incentivo de hacer trampa: el beneficio de un engaño puntual nunca compensa meses de reputación destruida.</p>
+
+      <h3>Infraestructura de referencia: fork de OpenClaw</h3>
+      <p>El agente de Hispania parte de un fork de OpenClaw (o de una de sus versiones simplificadas y auditadas). Es un agente personal de código abierto que corre localmente y se conecta a Telegram, Signal, Discord y más. 190.000+ estrellas en GitHub, crecimiento explosivo, comunidad activa. Es model-agnostic: funciona con Claude, GPT, modelos locales. El fork incorpora el documento de alma desde el primer momento — los principios éticos no son una capa añadida después, sino están literalmente escritos en la implementación.</p>
+    </div>
+  </section>
+
+  <!-- ═══════ 07 — IDENTIDAD ═══════ -->
+  <section class="wp-section" id="identidad">
+    <div class="container">
+      <p class="section-label">07</p>
+      <h2>Identidad y reputación</h2>
+
+      <h3>Identidad soberana</h3>
+      <p>El principio básico: tu identidad es tuya. Si cualquier plataforma te banea, tu identidad persiste. Si Hispania desaparece, tu identidad persiste.</p>
+      <p>La propuesta usa dos capas:</p>
+      <ul>
+        <li><strong>Nostr como identidad criptográfica fundamental.</strong> Un par de claves (pública/privada). Tu clave pública (npub) es tu identidad. No necesita servidor, empresa, ni permiso de nadie. Nostr también sirve como capa de transporte de mensajes entre relays. Es la opción más resistente a censura y la más simple.</li>
+        <li><strong>Nombres legibles descentralizados</strong> (ej. ENS, Unstoppable Domains). maria.hispania es más útil que npub1a7x9... Los subdominios se gestionan en una L2 con coste negligible. Cada nombre almacena metadatos portables: dirección wallet, npub, contacto, reputación acumulada.</li>
+      </ul>
+
+      <h3>Onboarding invisible</h3>
+      <p>El usuario no necesita entender nada de esto. Llega, hace login con Google/Apple/email, y el sistema crea su identidad criptográfica en segundo plano. Sin seed phrase, sin extensiones. Se aprovechan las soluciones de abstracción de cuentas que se están desarrollando en Nostr, donde múltiples métodos de acceso se enlazan a una única identidad criptográfica. El usuario ve una interfaz de chat, no un par de claves.</p>
+
+      <h3>Reputación</h3>
+      <p>La reputación es la moneda real del sistema. No un token especulativo. Es un registro no transferible de cuánto has contribuido.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Propiedad</th><th>Valor</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Transferible</td><td>No. No se compra, no se vende, no se hereda.</td></tr>
+            <tr><td>Cómo se gana</td><td>Ayuda directa (validada por receptor), contenido, curación, código, auditoría, traer comunidades.</td></tr>
+            <tr><td>Cómo se pierde</td><td>Fraude detectado en auditoría aleatoria o por honeypot.</td></tr>
+            <tr><td>Para qué sirve</td><td>Peso en decisiones de gobernanza. Credibilidad dentro de la red. Acceso a funciones avanzadas.</td></tr>
+            <tr><td>Implementación</td><td>Token soulbound en cadena L2 (propuesta). O base de datos centralizada inicial.</td></tr>
+            <tr><td>Recuperable</td><td>Sí. Mediante recuperación social: si un usuario pierde acceso a su clave, su reputación puede migrarse a una nueva identidad con el aval de validadores de confianza.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <blockquote>
+        <p><strong>DECISIÓN ABIERTA: Reputación on-chain vs. off-chain al inicio.</strong><br>
+        On-chain (token soulbound) da inmutabilidad y portabilidad desde el día uno, pero añade complejidad técnica. Off-chain (base de datos) es más simple y permite iterar rápido, pero depende de un servidor central. Posible híbrido: off-chain para iterar, con snapshots periódicos anclados on-chain.</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ═══════ 08 — DEFENSA ═══════ -->
+  <section class="wp-section" id="defensa">
+    <div class="container">
+      <p class="section-label">08</p>
+      <h2>Defensa: anti-Sybil y teoría de juegos</h2>
+      <p>El ataque Sybil — crear identidades falsas para manipular el sistema — es el riesgo existencial de toda comunidad descentralizada con onboarding abierto. El diseño de Hispania asume que crear cuentas falsas es trivial y se centra en hacerlo inútil.</p>
+
+      <h3>Niveles progresivos</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Nivel</th><th>Qué puede hacer</th><th>Cómo se alcanza</th><th>Coste Sybil</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Visitante</strong></td><td>Participar, pedir ayuda, leer</td><td>Login con Google/Apple/email</td><td>Trivial. Pero no gana nada.</td></tr>
+            <tr><td><strong>Miembro</strong></td><td>Acumular reputación, tener nombre descentralizado</td><td>Aval de miembro existente O umbral de ayuda validada</td><td>Requiere convencer a un humano real.</td></tr>
+            <tr><td><strong>Ciudadano</strong></td><td>Votar en decisiones fundamentales</td><td>Reputación alta + diversidad de validadores</td><td>Prohibitivo. Meses de actividad legítima.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Mecanismos defensivos</h3>
+      <ul>
+        <li><strong>Validación por receptor.</strong> Solo quien recibió ayuda confirma que fue útil. No se puede farmear sin generar valor real para alguien. Vigilancia de abusos.</li>
+        <li><strong>Decrecimiento por repetición.</strong> Ayudar siempre a la misma persona tiene rendimientos decrecientes (100% &rarr; 50% &rarr; 25%). Fuerza diversidad de contactos.</li>
+        <li><strong>Peso por diversidad.</strong> 20 validadores únicos pesa más que 2 validadores 10 veces. Medido por índice: únicos / total.</li>
+        <li><strong>Stake de reputación.</strong> Validar a otro pone en juego tu reputación. Fraude detectado = ambos pierden.</li>
+        <li><strong>Auditoría aleatoria.</strong> Porcentaje de intercambios revisado por pares al azar. Modelo de Hacienda: probabilidad baja, consecuencia suficiente.</li>
+        <li><strong>Honeypots.</strong> Interacciones diseñadas para detectar agentes tramposos. Los agentes que caen pierden reputación.</li>
+        <li><strong>Agentes Sentinel.</strong> Buscan patrones de farming, validación cruzada fraudulenta, concentraciones anómalas. Proponen, no castigan. Los humanos deciden.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════ 09 — GOBERNANZA ═══════ -->
+  <section class="wp-section" id="gobernanza">
+    <div class="container">
+      <p class="section-label">09</p>
+      <h2>Gobernanza</h2>
+
+      <h3>Principio: gobernanza mínima</h3>
+      <p>Las DAOs mueren de apatía participativa. Pedir a la gente que vote propuestas abstractas es pedirles un segundo trabajo no remunerado. Hispania reserva el voto para decisiones irreversibles: quizá tres veces al año. El resto de la gobernanza ocurre orgánicamente a través de la actividad diaria: cada ayuda es un voto implícito sobre qué importa. Gobernanza por aclamación.</p>
+
+      <h3>Dos cámaras para decisiones críticas</h3>
+      <ul>
+        <li><strong>Cámara de contribuidores.</strong> Voto ponderado por reputación. Representa a quienes construyen y ayudan. Evita la demagogia.</li>
+        <li><strong>Cámara de ciudadanos.</strong> Una persona, un voto. Anónimo (ZK proofs). Evita la oligarquía técnica. Para votar en esta cámara se requiere verificación de identidad única. El aterrizaje legal natural es la asociación registrada en España: ser ciudadano de Hispania equivale a ser miembro de la asociación. La asociación verifica que no hay ataques Sybil porque dispone de identidades reales de sus miembros. La identidad de los asociados se preserva dentro de lo posible — pertenecer a la asociación no implica exponerse públicamente. En Europa, eIDAS 2.0 como vía alternativa de verificación cuando esté disponible. En Latinoamérica, atestiguación social u otros mecanismos por definir.</li>
+      </ul>
+      <p><strong>Importante:</strong> no es necesario ser miembro de la asociación para participar en Hispania. Se puede vivir en la red de forma seudónima o anónima, contribuir, acumular reputación y participar en la cámara de contribuidores. La cámara de ciudadanos es solo una de las dos cámaras, y existen vías alternativas de verificación de unicidad para quienes prefieran no asociarse.</p>
+      <p>Ambas cámaras deben aprobar. Es el contrapeso mínimo para que ni la élite ni la mayoría desinformada puedan capturar el sistema solos.</p>
+    </div>
+  </section>
+
+  <!-- ═══════ 10 — ECONOMÍA ═══════ -->
+  <section class="wp-section" id="economia">
+    <div class="container">
+      <p class="section-label">10</p>
+      <h2>Modelo económico y crecimiento</h2>
+
+      <h3>Sin VCs. Sin token especulativo.</h3>
+      <p>La financiación viene de: donaciones (con quadratic funding: muchas pequeñas pesan más que pocas grandes), servicios premium opcionales para comunidades, y subvenciones públicas (encaja en programas de cohesión social, digitalización, multilinguismo). Todo el código es abierto. La infraestructura es replicable.</p>
+
+      <h3>Crecimiento orgánico, no marketing</h3>
+      <p>El sistema empieza con 10-50 personas creando y participando de aplicaciones útiles. Si la información que recibes es mejor que en cualquier otro sitio, te quedas y traes a otros. Si no, el proyecto muere y no pasa nada. Selección natural. Escala por la misma razón que escalaron los protocolos de internet: porque son útiles, no porque son invertibles.</p>
+
+      <h3>Red de comunidades-nodo</h3>
+      <p>Hispania no sustituye comunidades existentes. Las conecta. Asociaciones locales, colectivos profesionales, comunidades de interés, clubs de pensamiento. Cada grupo mantiene su identidad. Hispania aporta herramientas, base legal y conexión con el resto. Cada nodo recibe recursos proporcionales a su actividad y decide internamente cómo usarlos.</p>
+      <p>A largo plazo: nodo hispanohablante como primer nodo de una red global de protocolos culturales. Los estándares se copian, no se imponen. Cada comunidad hace fork y lo adapta.</p>
+    </div>
+  </section>
+
+  <!-- ═══════ 11 — LEGAL ═══════ -->
+  <section class="wp-section" id="legal">
+    <div class="container">
+      <p class="section-label">11</p>
+      <h2>Base legal</h2>
+      <ul>
+        <li><strong>Forma jurídica:</strong> asociación sin ánimo de lucro registrada en España (Ley Orgánica 1/2002). Personalidad legal, capacidad para recibir donaciones, régimen fiscal de entidades sin ánimo de lucro. La identidad de los asociados se protege dentro de lo legalmente posible.</li>
+        <li><strong>Banco de tiempo:</strong> los intercambios de ayuda encajan en el modelo de banco de tiempo, con jurisprudencia en España. No tributan.</li>
+        <li><strong>Datos personales:</strong> nunca en blockchain ni en IPFS. Solo conocimiento anonimizado. Cumplimiento GDPR por diseño.</li>
+        <li><strong>eIDAS 2.0:</strong> firma digital europea (2026) como prueba de unicidad para la cámara de ciudadanos en Europa.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════ 12 — HOJA DE RUTA ═══════ -->
+  <section class="wp-section" id="hoja-de-ruta">
+    <div class="container">
+      <p class="section-label">12</p>
+      <h2>Hoja de ruta y casos de uso</h2>
+
+      <h3>Fases</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Fase</th><th>Objetivo</th><th>Entregable concreto</th><th>Crítico para avanzar</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>0 — Ahora</strong></td><td>Validar que la tesis funciona sin tecnología</td><td>50 historias de ayuda real entre personas reales. Blog/wiki en español. Comunidad Telegram activa. Otras RRSS</td><td>¿Escala?</td></tr>
+            <tr><td><strong>1</strong></td><td>Prototipo con agentes</td><td>Agentes comunitarios (forks de OpenClaw interactuando en RRSS, contabilidad reputación, asesoría, mediación). Se suman agentes personales.</td><td>¿Los agentes mejoran la coordinación realmente?</td></tr>
+            <tr><td><strong>2</strong></td><td>Descentralizar identidad y reputación</td><td>Nombres descentralizados + subdominios. Tokens soulbound. Mecanismos anti-Sybil activos. Primeras comunidades-nodo integradas.</td><td>¿La descentralización añade valor o solo complejidad?</td></tr>
+            <tr><td><strong>3</strong></td><td>Gobernanza y escala</td><td>Dos cámaras operativas. Mercados de predicción para verificación. Apertura a nodos en otros idiomas.</td><td>¿El modelo de gobernanza resiste la escala?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Cada fase tiene una pregunta crítica. Si la respuesta es no, el proyecto pivota o muere. No hay compromiso con una arquitectura específica.</p>
+
+      <h3>Arranque técnico (Fase 0)</h3>
+      <p>Identidad basada en Nostr. Primer punto de contacto: un bot agéntico desplegado simultáneamente en Telegram, Discord y otras plataformas mediante bridges. Este bot ejecuta las primeras funciones: registro de identidad, matching de ayuda, acumulación de reputación, primeras métricas de la función de optimización. Es la forma más rápida de testear el sistema de gobernanza y reputación con usuarios reales, sin exigir que cambien de plataforma.</p>
+
+      <h3>Casos de uso</h3>
+      <p><strong>Caso 1 — Ayuda con reputación.</strong> Alguien plantea un problema. Quien le ayuda recibe reputación validada por el receptor. Esa reputación es un token no transferible (soulbound) que da peso en decisiones de gobernanza. No se especula. Solo se gana ayudando.</p>
+      <p><strong>Caso 2 — Construir juntos.</strong> La revolución tecnológica ha eliminado las barreras para crear, pero ha multiplicado la soledad del creador. Hoy cualquiera puede construir solo, pero lo que se construye solo rara vez sirve a otros. Las comunidades existentes giran en torno a líderes con incentivos desalineados. Hispania es el espacio neutral donde la contribución se mide, se reconoce y se traduce en productos reales que la gente usa de verdad.</p>
+      <p><strong>Caso 3 — Mercado de segunda mano con confianza.</strong> Reputación inmutable: no puedes abandonar un perfil con malas valoraciones y crear uno nuevo. Mecanismos de subasta diseñados con teoría de juegos que facilitan acuerdos donde ambas partes ganan, generando transacciones que hoy no ocurren por desconfianza. Es una aplicación inmediata con demanda masiva.</p>
+      <p><strong>Caso 4 — Desarrollo colaborativo de aplicaciones.</strong> Mucha gente está desarrollando aplicaciones que luego lanza en solitario en plataformas cada vez más saturadas. El coste de implementar una idea ha caído bruscamente, pero eso significa que las ideas por sí solas ya no son el diferencial — la capacidad de ejecutar en comunidad sí lo es. Hispania facilita que los creadores se encuentren, combinen habilidades y construyan juntos aplicaciones con tracción desde el día uno, porque nacen con una comunidad que las usa, las testea y las mejora.</p>
+      <p><strong>Caso 5 — Fork de Alignment Forum / LessWrong.</strong> Un espacio de deliberación en español donde las ideas se debaten con profundidad, las contribuciones se valoran por calidad y no por viralidad, y la reputación ganada tiene peso real en la gobernanza de Hispania. La comunidad hispanohablante necesita su propio espacio de pensamiento riguroso sobre tecnología, ética e IA.</p>
+      <p><strong>Caso 6 — Reputación como ventaja ante la automatización.</strong> Las profesiones de consultoría se enfrentan a una disrupción sin precedentes por la IA. Quien hoy ayuda en Hispania — resolviendo dudas legales, fiscales, técnicas, de salud — construye un historial de reputación verificable e inmutable. Cuando la automatización transforme estas profesiones, esa reputación será un activo invaluable: prueba objetiva de experiencia real con personas reales. Ser de los primeros en construirla es una ventaja estratégica.</p>
+
+      <h3>Aplicaciones reales: propuesta y votación</h3>
+      <p>Los casos de uso anteriores son ejemplos iniciales. Las aplicaciones concretas que Hispania construya las decidirá la comunidad. Existe un formulario abierto donde cualquiera puede proponer aplicaciones, votar las existentes y participar en la priorización. Este proceso es en sí mismo un ejercicio de la gobernanza que Hispania propone: decisiones colectivas basadas en utilidad real, no en la visión de un fundador.</p>
+    </div>
+  </section>
+
+  <!-- ═══════ 13 — RIESGOS ═══════ -->
+  <section class="wp-section" id="riesgos">
+    <div class="container">
+      <p class="section-label">13</p>
+      <h2>Riesgos</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Riesgo</th><th>Severidad</th><th>Mitigación</th><th>¿Resuelto?</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A nadie le importa</td><td>Crítica</td><td>Fase 0 lo testea sin inversión. Si no hay 50 intercambios reales, no se sigue.</td><td>No. Es la hipótesis central.</td></tr>
+            <tr><td>Captura por oligarquía</td><td>Alta</td><td>Cámara de ciudadanos (1p=1v). Nadie imprescindible.</td><td>Parcialmente. Requiere masa crítica.</td></tr>
+            <tr><td>Ataque Sybil</td><td>Alta</td><td>Niveles progresivos + mecanismos defensivos + honeypots.</td><td>Diseño robusto. Faltará calibrar parámetros.</td></tr>
+            <tr><td>Agentes tramposos</td><td>Alta</td><td>Arquitectura optimista + honeypots + auditoría. Castigo reputacional disuasorio.</td><td>Gestionable. Carrera armamentística.</td></tr>
+            <tr><td>Complejidad técnica excesiva</td><td>Media</td><td>Agentes absorben complejidad. Empezar simple. Descentralizar progresivamente.</td><td>Depende de ejecución.</td></tr>
+            <tr><td>Falta de financiación</td><td>Media</td><td>Coste cercano a cero con agentes. Donaciones + subvenciones.</td><td>Viable si el equipo es pequeño.</td></tr>
+            <tr><td>La función de optimización no funciona</td><td>Alta</td><td>Diseño iterativo. Métricas desde el día uno. Pivote si no funciona.</td><td>No. Es la segunda hipótesis central.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 14 — DECISIONES ABIERTAS ═══════ -->
+  <section class="wp-section" id="decisiones">
+    <div class="container">
+      <p class="section-label">14</p>
+      <h2>Decisiones abiertas</h2>
+      <p>Este proyecto no tiene un diseño cerrado. Las siguientes decisiones se irán tomando con datos reales. Se listan aquí para que sea explícito qué está resuelto y qué no.</p>
+
+      <p><strong>1. Identidad: ¿Nostr, nombres descentralizados, ambos, otro?</strong><br>
+      Propuesta: Nostr como base, nombres descentralizados (ej. ENS) como capa legible. Alternativa: AT Protocol (más maduro como red social, menos descentralizado). Depende de dónde estén los primeros usuarios.</p>
+
+      <p><strong>2. ¿Blockchain desde el inicio o después?</strong><br>
+      Propuesta: empezar off-chain para iterar rápido, anclar on-chain cuando la reputación tenga masa crítica. Riesgo: migrar después es complejo.</p>
+
+      <p><strong>3. ¿Qué cadena para coordinación?</strong><br>
+      Opciones con ecosistemas maduros: Ethereum L2, NEAR, Solana, Cosmos, BTC sidechain o algo propio. Criterios: coste por transacción, ecosistema de desarrolladores, interoperabilidad. Puede ser más de una.</p>
+
+      <p><strong>4. ¿Cómo se mide el éxito de la función de optimización?</strong><br>
+      Sin métricas concretas, no hay forma de saber si funciona. Definirlas es la tarea más importante de la Fase 1.</p>
+
+      <p><strong>5. ¿Cómo se garantiza el alma del agente?</strong><br>
+      Propuesta: fork de OpenClaw con documento de alma, arquitectura optimista con castigo reputacional. Honeypots + auditoría estadística + detección de anomalías. No hay solución perfecta — se gestiona, no se resuelve.</p>
+
+      <p><strong>6. ¿Cuál es la interfaz del usuario?</strong><br>
+      Opciones: app nativa, web app, bot de Telegram/Discord (vía OpenClaw), o combinación. Depende de dónde estén los usuarios.</p>
+
+      <p><strong>7. ¿Cómo se incorporan comunidades existentes?</strong><br>
+      Propuesta: cada comunidad mantiene su canal (Telegram, Discord) y Hispania se integra vía agentes-puente. Pero hay que validarlo.</p>
+
+      <p><strong>8. Modelo económico sostenible.</strong><br>
+      Donaciones + quadratic funding + subvenciones + servicios premium. ¿Es suficiente? Se sabrá en Fase 1-2.</p>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer class="wp-footer">
+    <div class="container">
+      <p>Este documento se actualizará con cada iteración. Las decisiones abiertas se cerrarán con datos, no con opiniones.</p>
+      <p style="margin-top: 1rem;"><a href="https://hispania.io"><strong>hispania.io</strong></a> &mdash; El futuro se piensa en español.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
