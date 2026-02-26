@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hispania — El futuro se piensa en español</title>
+  <meta name="description" content="Red social descentralizada gobernada por teoría de juegos, mediada por agentes de IA con principios éticos, optimizada para cooperación en lugar de conflicto." />
+  <meta property="og:title" content="Hispania — El futuro se piensa en español" />
+  <meta property="og:description" content="Red social descentralizada optimizada para cooperación. Empezamos por la comunidad hispanohablante." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg-card: #111111;
+      --bg-elevated: #161616;
+      --border: #1e1e1e;
+      --border-hover: #2a2a2a;
+      --text: #ece7db;
+      --text-muted: #8a8379;
+      --text-dim: #4a4640;
+      --accent: #c8a96e;
+      --accent-bright: #dbbf82;
+      --accent-dim: #7a6540;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 5.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* ── FADE-IN ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      padding: 8rem 0 5rem;
+      text-align: left;
+      position: relative;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      background: radial-gradient(ellipse at 20% 0%, rgba(200,169,110,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeSlideIn 0.8s ease 0.2s forwards;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(3.5rem, 9vw, 6.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeSlideIn 0.8s ease 0.4s forwards;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 600px;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeSlideIn 0.8s ease 0.6s forwards;
+    }
+
+    .hero-quote {
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--text-dim);
+      border-left: 2px solid var(--accent-dim);
+      padding-left: 1.25rem;
+      margin-top: 2rem;
+      max-width: 540px;
+      opacity: 0;
+      animation: fadeSlideIn 0.8s ease 0.8s forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ── HEADINGS ── */
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+
+    h3 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ── PROBLEMA ── */
+    #problema .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      margin-top: 2.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .stat {
+      background: var(--bg);
+      padding: 1.5rem;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    /* ── QUÉ ES ── */
+    #que-es .pillars {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .pillar {
+      display: flex;
+      align-items: baseline;
+      gap: 1.25rem;
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.3s ease;
+    }
+
+    .pillar:hover {
+      border-color: var(--border-hover);
+    }
+
+    .pillar:last-child {
+      border-bottom: none;
+    }
+
+    .pillar-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      flex-shrink: 0;
+      width: 1.5rem;
+    }
+
+    .pillar-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .pillar-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ── CASOS DE USO ── */
+    #casos .casos-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .caso {
+      background: var(--bg-card);
+      padding: 1.75rem;
+      transition: background 0.3s ease;
+    }
+
+    .caso:hover {
+      background: var(--bg-elevated);
+    }
+
+    .caso-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.8rem;
+      color: var(--accent-dim);
+      margin-bottom: 0.6rem;
+    }
+
+    .caso-title {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+      margin: 0 0 0.5rem;
+    }
+
+    .caso-desc {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* ── FASE 0 ── */
+    #fase0 .fase-inner {
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+    }
+
+    #fase0 .fase-inner p {
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    /* ── CTA ── */
+    #cta {
+      text-align: center;
+      padding: 5.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #cta p {
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 0.9rem 2.2rem;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0a0a;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-bright);
+      border-color: var(--accent-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-muted);
+      transform: translateY(-1px);
+    }
+
+    .btn-telegram {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-telegram:hover {
+      border-color: #2AABEE;
+      color: #2AABEE;
+      transform: translateY(-1px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    .footer-social {
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      padding: 0.4rem 0.8rem;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .footer-social a:hover {
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .footer-social svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    footer .footer-text {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 580px) {
+      body { font-size: 17px; }
+      .container { padding: 0 1.25rem; }
+      section { padding: 3.5rem 0; }
+      #hero { padding: 5rem 0 3rem; }
+
+      #problema .stat-row {
+        grid-template-columns: 1fr;
+      }
+
+      #casos .casos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 320px;
+        text-align: center;
+      }
+
+      #fase0 .fase-inner {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════ HERO ═══════ -->
+  <section id="hero">
+    <div class="container">
+      <p class="hero-eyebrow">Whitepaper v0 · Febrero 2026</p>
+      <h1>Hispania</h1>
+      <p class="hero-subtitle">
+        Red social descentralizada gobernada por teoría de juegos,
+        mediada por agentes de IA con principios éticos,
+        optimizada para cooperación en lugar de conflicto.
+      </p>
+      <blockquote class="hero-quote">
+        «La tecnología no puede dejar atrás a quienes no la dominan.
+        Nos apoyamos porque la colaboración nos beneficia a todos.»
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ═══════ EL PROBLEMA ═══════ -->
+  <section id="problema">
+    <div class="container fade-in">
+      <h3>El problema</h3>
+      <h2>Las redes amplifican conflicto porque el conflicto vende.</h2>
+      <p>
+        El algoritmo de cada plataforma tiene el mismo objetivo: maximizar tiempo en pantalla para vender publicidad. El contenido que genera indignación retiene atención. El conflicto visible genera más <em>engagement</em> que la cooperación. Las redes ocultan lo que compartimos y amplifican las diferencias.
+      </p>
+      <p>
+        Para 500 millones de hispanohablantes, añádele una brecha de idioma, una brecha técnica y una brecha de poder. Las decisiones sobre cómo la IA afectará al trabajo, la salud y los derechos se toman sin representación del mundo hispanohablante.
+      </p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-num">500M</div>
+          <div class="stat-label">hispanohablantes sin representación en la revolución tecnológica</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">&lt;2%</div>
+          <div class="stat-label">del contenido sobre IA existe en español con profundidad</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ QUÉ ES ═══════ -->
+  <section id="que-es">
+    <div class="container fade-in">
+      <h3>Qué es Hispania</h3>
+      <h2>Una red cuya función de optimización trabaja a favor de las personas.</h2>
+      <p>
+        No es una startup. No tiene capital de riesgo ni token especulativo. Es un protocolo abierto con una función objetivo diferente: minimizar fricción destructiva y maximizar beneficio social.
+      </p>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="pillar-num">01</span>
+          <p class="pillar-text"><strong>Función de optimización para la cooperación.</strong> El grafo de la red se gobierna para amortiguar conflictos, hacer visibles dimensiones compartidas y prevenir equilibrios tóxicos.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">02</span>
+          <p class="pillar-text"><strong>Agentes de IA con principios éticos.</strong> Cada persona interactúa con la red a través de un agente que absorbe la complejidad técnica. Actúa con honestidad, sin manipulación, buscando óptimos de Pareto.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">03</span>
+          <p class="pillar-text"><strong>Identidad soberana.</strong> Tu identidad te pertenece. Si cualquier plataforma te banea, o si Hispania desaparece, tu identidad persiste. Basada en Nostr, criptográficamente tuya.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">04</span>
+          <p class="pillar-text"><strong>Reputación no transferible.</strong> La influencia se gana ayudando. No se compra, no se vende, no se hereda. Recuperable socialmente si pierdes acceso.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">05</span>
+          <p class="pillar-text"><strong>Gobernanza mínima.</strong> Nadie es imprescindible. Dos cámaras: una ponderada por reputación, otra de un voto por persona. El veto mutuo impide tanto la oligarquía como la demagogia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ CASOS DE USO ═══════ -->
+  <section id="casos">
+    <div class="container fade-in">
+      <h3>Para qué sirve</h3>
+      <h2>Seis formas concretas de cooperar.</h2>
+      <div class="casos-grid">
+        <div class="caso">
+          <p class="caso-num">01</p>
+          <p class="caso-title">Ayuda con reputación</p>
+          <p class="caso-desc">Planteas un problema, quien te ayuda gana reputación verificada. Solo se gana ayudando.</p>
+        </div>
+        <div class="caso">
+          <p class="caso-num">02</p>
+          <p class="caso-title">Construir juntos</p>
+          <p class="caso-desc">Espacio neutral donde la contribución se mide y se traduce en productos reales.</p>
+        </div>
+        <div class="caso">
+          <p class="caso-num">03</p>
+          <p class="caso-title">Mercado con confianza</p>
+          <p class="caso-desc">Reputación inmutable. Mecanismos de subasta con teoría de juegos. Transacciones que hoy no ocurren por desconfianza.</p>
+        </div>
+        <div class="caso">
+          <p class="caso-num">04</p>
+          <p class="caso-title">Apps colaborativas</p>
+          <p class="caso-desc">Creadores que se encuentran, combinan habilidades y lanzan con comunidad desde el día uno.</p>
+        </div>
+        <div class="caso">
+          <p class="caso-num">05</p>
+          <p class="caso-title">Foro de pensamiento en español</p>
+          <p class="caso-desc">Fork de Alignment Forum / LessWrong. Debate riguroso sobre IA, ética y tecnología.</p>
+        </div>
+        <div class="caso">
+          <p class="caso-num">06</p>
+          <p class="caso-title">Reputación ante la automatización</p>
+          <p class="caso-desc">Construye historial verificable antes de que la IA transforme las profesiones de consultoría.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FASE 0 ═══════ -->
+  <section id="fase0">
+    <div class="container fade-in">
+      <h3>Ahora mismo</h3>
+      <h2>Estamos empezando.</h2>
+      <div class="fase-inner">
+        <p>
+          Fase 0. El objetivo no es construir tecnología todavía — es validar que la tesis funciona. Cincuenta historias de ayuda real entre personas reales. Si eso no ocurre, el proyecto no sigue. Si ocurre, tenemos la base.
+        </p>
+        <p>
+          Este es el primer acto de gobernanza: decidir juntos qué construimos. El formulario es el mecanismo. El whitepaper es el contexto. Lo que salga de ahí es la dirección.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ CTA ═══════ -->
+  <section id="cta">
+    <div class="container fade-in">
+      <h2>El futuro se piensa en español.</h2>
+      <p>Lee el whitepaper. Si tiene sentido para ti, participa.</p>
+      <div class="cta-buttons">
+        <a class="btn btn-primary" href="whitepaper_v0.md">
+          📄 Leer el Whitepaper
+        </a>
+        <a class="btn btn-secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSdXLFSV4gLe6OW0ygGWL-FCS_NiRl4wBWDu3IZH5jeVn_t7hA/viewform" target="_blank" rel="noopener">
+          📋 Participar en la Fase 0
+        </a>
+        <a class="btn btn-telegram" href="https://t.me/+vNFnaxTETcI3Zjg0" target="_blank" rel="noopener">
+          💬 Unirse al grupo de Telegram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-social">
+        <a href="https://t.me/+vNFnaxTETcI3Zjg0" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          Telegram
+        </a>
+        <a href="https://github.com/HipanIA" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          GitHub
+        </a>
+      </div>
+      <p class="footer-text">hispania.io &mdash; El futuro se piensa en español</p>
+    </div>
+  </footer>
+
+  <!-- ═══════ SCROLL ANIMATIONS ═══════ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.fade-in').forEach(function(el) {
+        observer.observe(el);
+      });
+    });
+  </script>
+
+</body>
+</html>
